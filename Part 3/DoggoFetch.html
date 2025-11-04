@@ -109,40 +109,33 @@
             // Use a while loop and the getRandomElement() function
             // Make sure there are no duplicates in the array
 
-            if (n <= 0) {
-                return [];
-            }
-
-            const maxChoices = Math.min(n, array.length);
             const choices = [correctAnswer];
-
-            while (choices.length < maxChoices) {
-                const choice = getRandomElement(array);
-                if (!choices.includes(choice)) {
-                    choices.push(choice);
+            while (choices.length < n) {
+                let candidate = getRandomElement(array);
+                if (choices.indexOf(candidate) < 0) {
+                    choices.push(candidate);
                 }
             }
             return shuffleArray(choices);
-
         }
+
+
 
         // TODO 2
         // Given a URL such as "https://images.dog.ceo/breeds/poodle-standard/n02113799_2280.jpg"
         // return the breed name string as formatted in the breed list, e.g. "standard poodle"
         function getBreedFromURL(url) {
-            // The string method .split(char) may come in handy
-            // Try to use destructuring as much as you can
-            console.log("DEBUG")
-            const parts = url.split("/");
-            console.log(parts)
-            const breedPart = parts[parts.indexOf("breeds") + 1];
-            console.log(breedPart)
-            const breedComponents = breedPart.split("-");
-            console.log(`${breedComponents}`)
-            const breedName = breedComponents.reverse().join(" ");
-            console.log(breedName)
+            // Ambil bagian setelah "/breeds/" dan sebelum "/"
+            const breedPart = url.split("/breeds/")[1]?.split("/")[0];
+            console.log(`breedPart ${breedPart}`)
+
+            // Split dengan "-", terus balik urutannya, lalu gabung pake spasi
+            const breedName = breedPart.split("-").reverse().join(" ");
+
             return breedName;
         }
+
+
 
         // TODO 3   
         // Given a URL, fetch the resource at that URL, 
@@ -232,4 +225,5 @@
 
     </script>
 </body>
+
 </html>
